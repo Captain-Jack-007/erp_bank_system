@@ -27,13 +27,13 @@ export default function LoginScreen() {
             </View>
             <View>
               <Text style={{ color: '#fff', fontWeight: '700', fontSize: 17 }}>{t('appName')}</Text>
-              <Text style={{ color: '#a9cdb8', fontSize: 12 }}>{t('bankName')}</Text>
+              <Text style={{ color: '#b3cdf5', fontSize: 12 }}>{t('bankName')}</Text>
             </View>
           </View>
           <LangToggle lang={lang} onChange={setLang} />
         </View>
         <Text style={{ color: '#fff', fontSize: 24, fontWeight: '700', marginTop: 28 }}>{t('loginTitle')}</Text>
-        <Text style={{ color: '#cfe7d8', marginTop: 6 }}>{t('loginSubtitle')}</Text>
+        <Text style={{ color: '#d6e6fd', marginTop: 6 }}>{t('loginSubtitle')}</Text>
       </SafeAreaView>
 
       <View style={{ flex: 1, backgroundColor: colors.bg, borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>

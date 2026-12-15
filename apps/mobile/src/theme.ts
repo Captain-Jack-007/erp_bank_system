@@ -1,11 +1,11 @@
 // Токены мобильного приложения — те же значения, что в apps/web/src/styles.css.
 export const colors = {
-  brand900: '#00391d',
-  brand800: '#004d27',
-  brand700: '#00612f',
-  brand600: '#00733a',
-  brand100: '#dff2e6',
-  brand50: '#f0f8f3',
+  brand900: '#08204f',
+  brand800: '#0a3480',
+  brand700: '#0a4fc4',
+  brand600: '#0b66f0',
+  brand100: '#dce9fe',
+  brand50: '#f0f6ff',
   accent: '#c8a24a',
   bg: '#f4f6f5',
   surface: '#ffffff',

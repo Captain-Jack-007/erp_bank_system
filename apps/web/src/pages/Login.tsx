@@ -123,7 +123,7 @@ export function LoginPage() {
           <div className="brand-mark" role="img" aria-label="ZAAP ERP"><ZaapLogo height={24} /><span>ERP</span></div>
           <div>
             <div className="brand-name">{t('appName')}</div>
-            <div className="brand-sub" style={{ color: '#cfe7d8' }}>{t('bankName')}</div>
+            <div className="brand-sub">{t('bankName')}</div>
           </div>
         </div>
         <div>
@@ -133,6 +133,7 @@ export function LoginPage() {
             <div className="login-about-slogan">Zero AI Automation Platform</div>
             <strong>{t('loginAboutTitle')}</strong>
             <p>{t('loginAbout')}</p>
+            <a href="https://zaap.uz/" target="_blank" rel="noopener noreferrer">zaap.uz</a>
           </div>
         </div>
         <div className="login-modules">
