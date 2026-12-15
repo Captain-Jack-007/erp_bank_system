@@ -258,7 +258,7 @@ export const IS_DEMO_BUILD = XB_BUILD_MODE === 'demo';
  * Демо-пароль для всех демо-учётных записей (вымышленный; только демо-сборка). Условие записано через __XB_MODE__
  * напрямую, чтобы минификатор промышленной сборки вырезал строку из бандла целиком.
  */
-export const DEMO_PASSWORD = typeof __XB_MODE__ !== 'undefined' && __XB_MODE__ === 'production' ? '' : 'Xalq#Demo2026';
+export const DEMO_PASSWORD = typeof __XB_MODE__ !== 'undefined' && __XB_MODE__ === 'production' ? '' : 'demozaap2026';
 
 interface AuthState {
   failed: number;
