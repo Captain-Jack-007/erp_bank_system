@@ -2,7 +2,7 @@
   "name": "xb-erp",
   "private": true,
   "version": "0.1.0",
-  "description": "XB-ERP — корпоративная информационная система АКБ «Народный банк». Frontend (web + mobile) на mock-данных.",
+  "description": "ZAAP Banking ERP — корпоративная информационная система банков. Frontend (web + mobile) на mock-данных.",
   "workspaces": [
     "packages/*",
     "apps/*"

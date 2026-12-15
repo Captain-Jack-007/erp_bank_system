@@ -562,7 +562,7 @@ function UnitsTab({ results }: { results: FtpResults }) {
   return (
     <>
       <FilterBar>
-        <Select<'calc' | 'khd'> value={source} onChange={setSource} ariaLabel={p('Источник', 'Manba', 'Source')} options={[{ value: 'calc', label: p('Контрольный расчёт XB-ERP', 'XB-ERP nazorat hisobi', 'XB-ERP control calculation') }, { value: 'khd', label: `${p('Результаты КХД', 'KXO natijalari', 'DWH results')}${khd.data ? ` · ${khd.data.period} v${khd.data.version}` : ''}` }]} />
+        <Select<'calc' | 'khd'> value={source} onChange={setSource} ariaLabel={p('Источник', 'Manba', 'Source')} options={[{ value: 'calc', label: p('Контрольный расчёт ZAAP Banking ERP', 'ZAAP Banking ERP nazorat hisobi', 'ZAAP Banking ERP control calculation') }, { value: 'khd', label: `${p('Результаты КХД', 'KXO natijalari', 'DWH results')}${khd.data ? ` · ${khd.data.period} v${khd.data.version}` : ''}` }]} />
         <span className="muted small" style={{ flex: 1 }}>{t('ftp_unitsHint')}</span>
         <ExportButton
           filename="ftp-units"

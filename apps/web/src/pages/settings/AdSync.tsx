@@ -1,6 +1,6 @@
 // P4-GEN (ТЗ PR-GEN-018): синхронизация пользователей с Active Directory (каталог имитируется через
 // integrationHub): предпросмотр различий (новые / изменённые / отключённые), выбор строк и применение
-// с подтверждением кодом 2FA; таблица сопоставления групп AD → роли XB-ERP с редактированием (2FA + аудит).
+// с подтверждением кодом 2FA; таблица сопоставления групп AD → роли ZAAP Banking ERP с редактированием (2FA + аудит).
 import { useState } from 'react';
 import { adApi, AD_BASE_DN, AD_DOMAIN, formatDateTime, ROLES, tk, type AdDiffRow, type AdSyncPreview, type AdSyncRun, type Role } from '@xb/shared';
 import { Badge, Button, Card, Checkbox, DataTable, Empty, Field, FilterBar, Input, Select, useToast, type Tone } from '../../components/ui';
@@ -164,7 +164,7 @@ export function AdSyncTab() {
         {canEdit && (
           <FilterBar>
             <Field label={t('p4g_ad_group')}>
-              <Input value={newGroup} onChange={(e) => setNewGroup(e.target.value)} placeholder="XB-ERP-…" ariaLabel={t('p4g_ad_group')} />
+              <Input value={newGroup} onChange={(e) => setNewGroup(e.target.value)} placeholder="ZAAP-ERP-…" ariaLabel={t('p4g_ad_group')} />
             </Field>
             <Field label={t('p4g_ad_role')}>
               <Select<Role | ''> value={newRole} onChange={setNewRole} ariaLabel={t('p4g_ad_role')} options={roleOptions} />

@@ -272,7 +272,7 @@ if (!INTEGRATION_SYSTEMS.some((s) => s.id === 'subsidiaries')) {
     name: L('Учётные системы дочерних (SAP, Oracle, 1С)', "Sho'ba korxonalar hisob tizimlari (SAP, Oracle, 1C)", 'Subsidiary accounting systems (SAP, Oracle, 1C)'),
     purpose: L('Ежемесячный пакет: ОСВ, баланс, дебиторка/кредиторка, портфели', "Oylik paket: AQV, balans, debitorlik/kreditorlik, portfellar", 'Monthly package: trial balance, balance sheet, AR/AP, portfolios'),
     passport: {
-      source: 'SAP/Oracle/1С', target: 'XB-ERP', owner: L('Департамент МСФО и дочерних', "MHXS va sho'ba korxonalar departamenti", 'IFRS & Subsidiaries Department'), protocol: 'REST/JSON + ETL',
+      source: 'SAP/Oracle/1С', target: 'ZAAP Banking ERP', owner: L('Департамент МСФО и дочерних', "MHXS va sho'ba korxonalar departamenti", 'IFRS & Subsidiaries Department'), protocol: 'REST/JSON + ETL',
       format: 'JSON (OpenAPI v1) / XLSX-макет, UTF-8', endpoint: 'https://subs-gw.bank.local/api/v1/packages', auth: 'OAuth 2.0 client credentials, mTLS', schedule: L('Ежемесячно, до 5-го числа', 'Har oy, 5-sanagacha', 'Monthly, by the 5th'),
       volume: L('до 2 000 строк ОСВ на предприятие', 'korxonaga 2 000 tagacha AQV satri', 'up to 2,000 TB rows per entity'), sla: '99%, ≤ 10 s', idempotency: 'entity + period + version',
       errorCodes: 'timeout, http_500, http_503, validation, control_total_mismatch', controlTotals: L('Сумма дебетовых и кредитовых остатков ОСВ', 'AQV debet va kredit qoldiqlari summasi', 'Sum of TB debit and credit balances'),

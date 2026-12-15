@@ -220,7 +220,7 @@ export function ReconTable({ rows, loading }: { rows: WmsReconRow[] | undefined;
   const p = useP();
   const cols: Column<WmsReconRow>[] = [
     { header: p('Счёт', 'Hisob', 'Account'), render: (r) => (<><span className="wms-mono">{r.account}</span><div className="sub">{loc(r.name)}</div></>) },
-    { header: 'XB-ERP', align: 'right', render: (r) => formatMoney(r.erp) },
+    { header: 'ZAAP Banking ERP', align: 'right', render: (r) => formatMoney(r.erp) },
     { header: 'iABS', align: 'right', render: (r) => formatMoney(r.iabs) },
     { header: p('Расхождение', 'Farq', 'Difference'), align: 'right', render: (r) => (r.diff ? <b style={{ color: 'var(--danger)' }}>{formatMoney(r.diff)}</b> : <Badge tone="ok">0</Badge>) },
   ];

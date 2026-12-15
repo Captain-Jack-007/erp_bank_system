@@ -2,10 +2,10 @@
 // Каталог банка имитируется внешней системой интеграционной шины (integrationHub, система 'ad'):
 //   ldap.bind     — проверка пароля доменной учётной записи (пароль не попадает в журнал обмена —
 //                   передаётся «защищённым каналом» по одноразовому идентификатору запроса);
-//   users.delta   — выгрузка учётных записей подразделения OU=XB-ERP (для синхронизации).
+//   users.delta   — выгрузка учётных записей подразделения OU=ZAAP-ERP (для синхронизации).
 // adApi: вход «Доменная учётная запись (AD)» (дальше — 2FA, как при обычном входе), синхронизация
 // пользователей с предпросмотром различий (новые / изменённые / отключённые) и применением,
-// сопоставление групп AD → роли XB-ERP (редактирование — с аудитом).
+// сопоставление групп AD → роли ZAAP Banking ERP (редактирование — с аудитом).
 import { audit } from '../audit';
 import { clone, delay, emit } from '../bus';
 import { directory } from '../directory';
@@ -16,10 +16,10 @@ import type { ID, Localized, Role, User } from '../types';
 const L = (ru: string, uz: string, en: string): Localized => ({ ru, uz, en });
 
 export const AD_DOMAIN = 'XALQ';
-export const AD_BASE_DN = 'OU=XB-ERP,DC=xalq,DC=local';
+export const AD_BASE_DN = 'OU=ZAAP-ERP,DC=xalq,DC=local';
 
 export interface AdAccount {
-  /** sAMAccountName (совпадает с логином XB-ERP). */
+  /** sAMAccountName (совпадает с логином ZAAP Banking ERP). */
   sam: string;
   displayName: string;
   mail: string;
@@ -34,7 +34,7 @@ export interface AdAccount {
 
 export interface AdGroupMapping {
   group: string;
-  /** null — группа не даёт роли в XB-ERP. */
+  /** null — группа не даёт роли в ZAAP Banking ERP. */
   role: Role | null;
 }
 
@@ -74,11 +74,11 @@ export interface AdSyncRun {
 // ---------- Имитация каталога ----------
 
 const ROLE_GROUP: Record<Role, string> = {
-  employee: 'XB-ERP-Employees', data_entry: 'XB-ERP-DataEntry', approver: 'XB-ERP-Approvers', dept_head: 'XB-ERP-DeptHeads',
-  procurement: 'XB-ERP-Procurement', finance: 'XB-ERP-Finance', legal: 'XB-ERP-Legal', accountant: 'XB-ERP-Accounting',
-  treasury: 'XB-ERP-Treasury', analyst: 'XB-ERP-Analysts', cash_operator: 'XB-ERP-CashOperators', hr: 'XB-ERP-HR',
-  storekeeper: 'XB-ERP-Warehouse', driver: 'XB-ERP-Drivers', archivist: 'XB-ERP-Archive', tax_officer: 'XB-ERP-Tax',
-  support: 'XB-ERP-Support', auditor: 'XB-ERP-Audit', admin: 'XB-ERP-Admins',
+  employee: 'ZAAP-ERP-Employees', data_entry: 'ZAAP-ERP-DataEntry', approver: 'ZAAP-ERP-Approvers', dept_head: 'ZAAP-ERP-DeptHeads',
+  procurement: 'ZAAP-ERP-Procurement', finance: 'ZAAP-ERP-Finance', legal: 'ZAAP-ERP-Legal', accountant: 'ZAAP-ERP-Accounting',
+  treasury: 'ZAAP-ERP-Treasury', analyst: 'ZAAP-ERP-Analysts', cash_operator: 'ZAAP-ERP-CashOperators', hr: 'ZAAP-ERP-HR',
+  storekeeper: 'ZAAP-ERP-Warehouse', driver: 'ZAAP-ERP-Drivers', archivist: 'ZAAP-ERP-Archive', tax_officer: 'ZAAP-ERP-Tax',
+  support: 'ZAAP-ERP-Support', auditor: 'ZAAP-ERP-Audit', admin: 'ZAAP-ERP-Admins',
 };
 
 let accounts: AdAccount[] | null = null;
@@ -115,11 +115,11 @@ function dir(): AdAccount[] {
   };
   // Изменения в каталоге после последней синхронизации (демо):
   upd('sh.normatova', (a) => { a.displayName = 'Норматова-Алиева Шахноза'; a.mail = 'sh.normatova-alieva@example.uz'; a.whenChanged = '2026-10-16T10:12:00Z'; });
-  upd('g.ismoilova', (a) => { a.groups = ['XB-ERP-Analysts', 'XB-ERP-Finance', 'Domain Users']; a.whenChanged = '2026-10-15T07:40:00Z'; });
+  upd('g.ismoilova', (a) => { a.groups = ['ZAAP-ERP-Analysts', 'ZAAP-ERP-Finance', 'Domain Users']; a.whenChanged = '2026-10-15T07:40:00Z'; });
   upd('f.abdullaev', (a) => { a.enabled = false; a.whenChanged = '2026-10-17T14:05:00Z'; });
   list.push(
-    { sam: 'm.nazarova', displayName: 'Назарова Мадина', mail: 'm.nazarova@example.uz', department: 'IT', title: 'Ведущий специалист', groups: ['XB-ERP-Employees', 'Domain Users', 'VPN-Users'], enabled: true, whenChanged: '2026-10-17T09:00:00Z' },
-    { sam: 'k.ergashev', displayName: 'Эргашев Комил', mail: 'k.ergashev@example.uz', department: 'TRS', title: 'Специалист казначейства', groups: ['XB-ERP-Treasury', 'Domain Users'], enabled: true, whenChanged: '2026-10-17T11:30:00Z' },
+    { sam: 'm.nazarova', displayName: 'Назарова Мадина', mail: 'm.nazarova@example.uz', department: 'IT', title: 'Ведущий специалист', groups: ['ZAAP-ERP-Employees', 'Domain Users', 'VPN-Users'], enabled: true, whenChanged: '2026-10-17T09:00:00Z' },
+    { sam: 'k.ergashev', displayName: 'Эргашев Комил', mail: 'k.ergashev@example.uz', department: 'TRS', title: 'Специалист казначейства', groups: ['ZAAP-ERP-Treasury', 'Domain Users'], enabled: true, whenChanged: '2026-10-17T11:30:00Z' },
     { sam: 'j.qodirov', displayName: 'Кодиров Жахонгир', mail: 'j.qodirov@example.uz', department: 'IT', title: 'Стажёр', groups: ['Domain Users'], enabled: true, whenChanged: '2026-10-17T12:00:00Z' },
   );
   accounts = list;
@@ -146,7 +146,7 @@ if (!INTEGRATION_SYSTEMS.some((s) => s.id === 'ad')) {
     purpose: L('Корпоративный каталог: доменный вход, учётные записи и группы для синхронизации пользователей и ролей', 'Korporativ katalog: domen orqali kirish, foydalanuvchi va rollarni sinxronlash uchun hisob yozuvlari va guruhlar', 'Corporate directory: domain sign-in, accounts and groups for user and role sync'),
     modules: ['users', 'core'], latency: [80, 260],
     passport: {
-      source: 'XB-ERP', target: 'Active Directory', owner: L('Департамент ИТ (служба каталога)', 'AT departamenti (katalog xizmati)', 'IT Department (directory service)'),
+      source: 'ZAAP Banking ERP', target: 'Active Directory', owner: L('Департамент ИТ (служба каталога)', 'AT departamenti (katalog xizmati)', 'IT Department (directory service)'),
       protocol: 'REST/JSON', format: 'LDAP v3 (LDAPS), UTF-8', endpoint: 'ldaps://dc01.xalq.local:636', auth: 'Сервисная учётная запись svc-xberp-ldap (bind), TLS 1.2+',
       schedule: L('Вход — онлайн; синхронизация — по запуску администратора', 'Kirish — onlayn; sinxronlash — administrator ishga tushirganda', 'Sign-in online; sync on administrator run'),
       volume: L('до 3 000 входов/сутки', 'kuniga 3 000 tagacha kirish', 'up to 3,000 sign-ins/day'), sla: '99.9%, ≤ 1 s', idempotency: '—',
@@ -293,7 +293,7 @@ export const adApi = {
     await delay(null);
   },
 
-  /** Предпросмотр синхронизации: выгрузка OU из AD через шину и сравнение с учётными записями XB-ERP. */
+  /** Предпросмотр синхронизации: выгрузка OU из AD через шину и сравнение с учётными записями ZAAP Banking ERP. */
   async previewSync(userId: ID): Promise<AdSyncPreview> {
     if (!mapping.length) mapping = defaultMapping();
     const rec = await integrationHub.call('ad', 'users.delta', { baseDn: AD_BASE_DN, filter: '(objectClass=user)' }, { userId, mode: 'sync' });
@@ -355,7 +355,7 @@ export const adApi = {
     return dir().length;
   },
 
-  /** Учётные записи XB-ERP, отсутствующие в каталоге AD (для контроля). */
+  /** Учётные записи ZAAP Banking ERP, отсутствующие в каталоге AD (для контроля). */
   notInDirectory(): Promise<User[]> {
     const sams = new Set(dir().map((a) => a.sam.toLowerCase()));
     return delay(getUsersRef().filter((u) => u.login && !sams.has(u.login.toLowerCase())));

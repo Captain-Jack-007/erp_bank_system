@@ -167,7 +167,7 @@ function hashCode(s: string): number {
 }
 
 const passport = (p: Partial<IntegrationPassport> & Pick<IntegrationPassport, 'target' | 'endpoint' | 'protocol' | 'owner'>): IntegrationPassport => ({
-  source: 'XB-ERP',
+  source: 'ZAAP Banking ERP',
   format: p.protocol === 'SOAP/XML' ? 'XML (XSD v1), UTF-8' : 'JSON (OpenAPI v1), UTF-8, ISO 8601 +05:00',
   auth: 'OAuth 2.0 client credentials, mTLS',
   schedule: L('Онлайн', 'Onlayn', 'Online'),
@@ -387,7 +387,7 @@ export const INTEGRATION_SYSTEMS: IntegrationSystem[] = [
   },
   {
     id: 'khd', tz: '5.2.3', kind: 'internal', hosts: 'КХД (корпоративное хранилище)',
-    name: L('КХД — результаты FTP', 'KXO — FTP natijalari', 'Corporate DWH — FTP results'), purpose: L('Готовые результаты FTP по кредитам и депозитам (без пересчёта в XB-ERP)', 'Kredit va depozitlar bo‘yicha tayyor FTP natijalari', 'Ready FTP results for loans and deposits'),
+    name: L('КХД — результаты FTP', 'KXO — FTP natijalari', 'Corporate DWH — FTP results'), purpose: L('Готовые результаты FTP по кредитам и депозитам (без пересчёта в ZAAP Banking ERP)', 'Kredit va depozitlar bo‘yicha tayyor FTP natijalari', 'Ready FTP results for loans and deposits'),
     modules: ['ftp'], latency: [300, 900],
     passport: passport({ target: 'КХД', endpoint: 'sftp://khd.bank.local/ftp-out', protocol: 'SFTP/ETL', owner: L('Казначейство', 'G‘aznachilik', 'Treasury'), schedule: L('Ежемесячно, 3-й рабочий день', 'Har oy, 3-ish kuni', 'Monthly, 3rd business day') }),
     operations: [{ id: 'ftp.results', direction: 'in', schemaVersion: '1.1', name: L('Загрузка результатов FTP', 'FTP natijalarini yuklash', 'Load FTP results'), sample: () => ({ period: '2026-09' }), validate: (p) => req(p, ['period']), respond: (_p, r) => ({ rows: Math.floor(1000 + r() * 500), controlSum: 1 }) }],

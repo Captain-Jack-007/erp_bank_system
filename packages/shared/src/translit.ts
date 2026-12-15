@@ -7,7 +7,7 @@
 //   e в начале слова и после гласной → э, x → х, q → қ, h → ҳ, j → ж, y → й,
 //   ts в заимствованиях (-tsiya, -tsion, -tsent…) и -ksiya/-psiya → ц, ʼ/’ (тутуқ) → ъ.
 // Сохраняются: регистр, цифры, пунктуация, плейсхолдеры {v}, адреса e-mail/URL,
-// латинские коды и международные аббревиатуры (XB-ERP, IFRS, FTP, CSV, SLA, POS…),
+// латинские коды и международные аббревиатуры (ZAAP Banking ERP, IFRS, FTP, CSV, SLA, POS…),
 // слова с буквами c/w (их нет в узбекской латинице — это иностранные слова: Active Directory, Excel).
 
 const MAP: Record<string, string> = {
@@ -24,7 +24,7 @@ const UZ_ABBR = new Set([
   'TT', 'TXK', 'YaTT', 'OSAGO', 'XK', 'DUK', 'UK', 'MFO', 'BHM', 'ShJ', 'XT', 'SFD', 'IIB', 'DSQ', 'HR',
 ]);
 /** Слова, которые никогда не транслитерируются. */
-const KEEP = new Set(['E-IMZO', 'XB-ERP', 'iABS', 'MinIO', 'Didox']);
+const KEEP = new Set(['E-IMZO', 'ZAAP', 'Banking', 'ERP', 'iABS', 'MinIO', 'Didox']);
 /** Единицы измерения со смешанным регистром. */
 const UNITS: Record<string, string> = { kVt: 'кВт', MVt: 'МВт', kVA: 'кВА', Gb: 'Гб', Mb: 'Мб' };
 
@@ -179,7 +179,7 @@ const WORD = /[A-Za-z0-9](?:[A-Za-z0-9]|[‘ʻ'`’ʼ](?=[A-Za-z])|[‘ʻ'`’](
 const PROTECT = /(\{[^}]*\}|\S+@\S+|https?:\/\/\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:uz|com|ru|org|net|gov)\b\S*)/;
 
 function segment(text: string): string {
-  // Составное слово целиком (XB-ERP, E-IMZO) может быть в списке KEEP; иначе — по частям.
+  // Составное слово целиком (ZAAP Banking ERP, E-IMZO) может быть в списке KEEP; иначе — по частям.
   return text.replace(/[A-Za-z0-9‘ʻ'`’ʼ]+(?:-[A-Za-z0-9‘ʻ'`’ʼ]+)*/g, (run) =>
     KEEP.has(run) ? run : run.split('-').map((p) => p.replace(WORD, token)).join('-'),
   );

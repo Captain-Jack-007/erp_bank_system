@@ -121,7 +121,7 @@ function buildArchive(r: AuditRetentionRequest, seg: AuditEntry[], approver: Use
   const prevOk = seg.every((e, i) => i === 0 || e.prevHash === seg[i - 1]!.hash);
   const chain = audit.verify();
   const header = {
-    format: 'XB-ERP audit archive v1',
+    format: 'ZAAP Banking ERP audit archive v1',
     request: r.number,
     regulation: r.regulation,
     retentionYears: r.retentionYears,

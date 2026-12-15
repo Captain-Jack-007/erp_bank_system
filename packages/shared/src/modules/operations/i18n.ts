@@ -3,7 +3,7 @@ import { defineDict } from '../../dict';
 // Ключи модуля начинаются с 'operations_'.
 export const operationsI18n = defineDict({
   ru: {
-    operations_title: 'Анализ операций XB-ERP',
+    operations_title: 'Анализ операций ZAAP Banking ERP',
     operations_subtitle: 'ТЗ 4.2.16 · Нагрузка, сроки согласований, SLA и узкие места',
     operations_period: 'Период',
     operations_period_3: '3 месяца',
@@ -43,7 +43,7 @@ export const operationsI18n = defineDict({
     operations_no_data: 'Для выбранного модуля нет согласований в журнале',
   },
   uz: {
-    operations_title: 'XB-ERP operatsiyalari tahlili',
+    operations_title: 'ZAAP Banking ERP operatsiyalari tahlili',
     operations_subtitle: "TT 4.2.16 · Yuklama, kelishuv muddatlari, SLA va tor joylar",
     operations_period: 'Davr',
     operations_period_3: '3 oy',
@@ -83,7 +83,7 @@ export const operationsI18n = defineDict({
     operations_no_data: "Tanlangan modul bo'yicha jurnalda kelishuvlar yo'q",
   },
   en: {
-    operations_title: 'XB-ERP operations analysis',
+    operations_title: 'ZAAP Banking ERP operations analysis',
     operations_subtitle: 'ToR 4.2.16 · Workload, approval times, SLA and bottlenecks',
     operations_period: 'Period',
     operations_period_3: '3 months',

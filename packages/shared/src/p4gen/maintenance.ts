@@ -56,7 +56,7 @@ export const MAINTENANCE_IMPACTS: MaintenanceImpact[] = ['readonly', 'partial', 
 
 /** Компоненты платформы, которые могут затрагиваться окном (плюс системы интеграционной шины). */
 export const MAINTENANCE_COMPONENTS: { id: string; name: Localized }[] = [
-  { id: 'erp', name: L('XB-ERP целиком', 'XB-ERP to‘liq', 'XB-ERP (whole system)') },
+  { id: 'erp', name: L('ZAAP Banking ERP целиком', 'ZAAP Banking ERP to‘liq', 'ZAAP Banking ERP (whole system)') },
   { id: 'web', name: L('Веб-приложение', 'Veb-ilova', 'Web application') },
   { id: 'mobile', name: L('Мобильное приложение', 'Mobil ilova', 'Mobile app') },
   { id: 'db', name: L('База данных', 'Ma’lumotlar bazasi', 'Database') },
@@ -290,7 +290,7 @@ export const maintenanceApi = {
     if (on) {
       emergency = { on: true, reason: reason.trim(), since: new Date().toISOString(), by: userId };
       try {
-        const tk = await serviceDeskApi.create({ type: 'incident', category: 'error', priority: 'critical', title: `Аварийный режим XB-ERP: ${reason.trim()}`.slice(0, 120), description: reason.trim(), moduleId: 'maintenance' }, userId);
+        const tk = await serviceDeskApi.create({ type: 'incident', category: 'error', priority: 'critical', title: `Аварийный режим ZAAP Banking ERP: ${reason.trim()}`.slice(0, 120), description: reason.trim(), moduleId: 'maintenance' }, userId);
         emergency.ticketId = tk.id;
       } catch {
         /* Service Desk недоступен — режим всё равно включается */
@@ -356,7 +356,7 @@ const tickets: SdTicket[] = [];
 let sdSeq = 0;
 let extSeq = 4810;
 const NEXT: Record<string, SdStatus> = { new: 'in_progress', in_progress: 'resolved', resolved: 'resolved', closed: 'closed' };
-const SD_GROUP: Record<SdCategory, string> = { access: 'IAM / доступы', error: 'Сопровождение XB-ERP (L2)', data: 'Data management', equipment: 'Hardware (L1)', other: 'Service Desk (L1)' };
+const SD_GROUP: Record<SdCategory, string> = { access: 'IAM / доступы', error: 'Сопровождение ZAAP Banking ERP (L2)', data: 'Data management', equipment: 'Hardware (L1)', other: 'Service Desk (L1)' };
 
 if (!INTEGRATION_SYSTEMS.some((s) => s.id === 'servicedesk')) {
   INTEGRATION_SYSTEMS.push({
@@ -365,7 +365,7 @@ if (!INTEGRATION_SYSTEMS.some((s) => s.id === 'servicedesk')) {
     purpose: L('Регистрация инцидентов и запросов пользователей, синхронизация статусов', 'Foydalanuvchi insidentlari va so‘rovlarini ro‘yxatga olish, holatlarni sinxronlash', 'Registering user incidents and requests, status sync'),
     modules: ['service-desk', 'monitoring', 'maintenance'], latency: [150, 450],
     passport: {
-      source: 'XB-ERP', target: 'Service Desk', owner: L('Департамент ИТ (Service Desk)', 'AT departamenti (Service Desk)', 'IT Department (Service Desk)'), protocol: 'REST/JSON',
+      source: 'ZAAP Banking ERP', target: 'Service Desk', owner: L('Департамент ИТ (Service Desk)', 'AT departamenti (Service Desk)', 'IT Department (Service Desk)'), protocol: 'REST/JSON',
       format: 'JSON (REST v2), UTF-8', endpoint: 'https://servicedesk.xalq.local/api/v2', auth: 'OAuth 2.0 client credentials (svc-xberp-sd)',
       schedule: L('Онлайн; синхронизация статусов — каждые 30 с и по запросу', 'Onlayn; holatlarni sinxronlash — har 30 s va so‘rov bo‘yicha', 'Online; status sync every 30 s and on demand'),
       volume: L('до 500 заявок/сутки', 'kuniga 500 tagacha ariza', 'up to 500 tickets/day'), sla: '99.5%, ≤ 2 s', idempotency: 'Idempotency-Key (UUID)',

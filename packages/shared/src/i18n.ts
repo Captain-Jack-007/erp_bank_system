@@ -14,12 +14,14 @@ import { p4genI18n } from './p4gen/i18n'; // P4-GEN
 import { toCyrillic, toLatin } from './translit';
 
 const ru = {
-  appName: 'XB-ERP',
-  bankName: 'Народный банк',
+  appName: 'ZAAP Banking ERP',
+  bankName: 'Bank',
   demoMode: 'Демо-режим: данные вымышлены',
   // Вход
   loginTitle: 'Вход в систему',
-  loginSubtitle: 'Корпоративная информационная система Народного банка',
+  loginSubtitle: 'Корпоративная информационная система Банков',
+  loginAboutTitle: 'Полный контроль. Ноль лишних движений.',
+  loginAbout: 'ZAAP объединяет искусственный интеллект и современные технологии обработки данных, чтобы сократить рутинные операции и ускорить принятие решений.',
   loginChooseUser: 'Выберите пользователя (демо)',
   loginButton: 'Войти',
   loginSso: 'Вход через Active Directory будет подключён вместе с бэкендом',
@@ -236,11 +238,13 @@ const ru = {
 type CoreDict = typeof ru;
 
 const uz: CoreDict = {
-  appName: 'XB-ERP',
-  bankName: 'Xalq banki',
+  appName: 'ZAAP Banking ERP',
+  bankName: 'Bank',
   demoMode: "Demo rejim: ma'lumotlar o'ylab topilgan",
   loginTitle: 'Tizimga kirish',
-  loginSubtitle: 'Xalq bankining korporativ axborot tizimi',
+  loginSubtitle: 'Banklarning korporativ axborot tizimi',
+  loginAboutTitle: "To'liq nazorat. Ortiqcha harakatlarsiz.",
+  loginAbout: "ZAAP kundalik operatsiyalarni kamaytirish va qaror qabul qilishni tezlashtirish uchun sun'iy intellekt hamda zamonaviy ma'lumotlarni qayta ishlash texnologiyalarini birlashtiradi.",
   loginChooseUser: 'Foydalanuvchini tanlang (demo)',
   loginButton: 'Kirish',
   loginSso: 'Active Directory orqali kirish backend bilan birga ulanadi',
@@ -443,11 +447,13 @@ const uz: CoreDict = {
 };
 
 const en: CoreDict = {
-  appName: 'XB-ERP',
-  bankName: 'Xalq Bank',
+  appName: 'ZAAP Banking ERP',
+  bankName: 'Bank',
   demoMode: 'Demo mode: all data is fictitious',
   loginTitle: 'Sign in',
-  loginSubtitle: 'Xalq Bank corporate information system',
+  loginSubtitle: 'Corporate information system for banks',
+  loginAboutTitle: 'Full control. Zero unnecessary movements.',
+  loginAbout: 'ZAAP combines AI and modern data processing technologies to reduce routine operations and speed up decision-making.',
   loginChooseUser: 'Choose a user (demo)',
   loginButton: 'Sign in',
   loginSso: 'Active Directory sign-in will be enabled together with the backend',

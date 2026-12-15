@@ -1,4 +1,4 @@
-// P2-FINPLAN: прежний экран «Анализ операций» (процессы XB-ERP) перенесён в подвкладку модуля себестоимости.
+// P2-FINPLAN: прежний экран «Анализ операций» (процессы ZAAP Banking ERP) перенесён в подвкладку модуля себестоимости.
 import { useEffect, useState } from 'react';
 import { formatDecimal, formatNumber, MONTHS_SHORT as MONTH_SHORT, OPERATIONS_MODULES, operationsApi, tk, type OperationsFilter, type OperationsModuleKey } from '@xb/shared';
 import { Badge, BarChart, Card, DataTable, Empty, FilterBar, LineChart, Loading, Progress, Stat } from '../../components/ui';
@@ -6,7 +6,7 @@ import { useLocation } from '../../lib/router';
 import { useSession } from '../../lib/session';
 import { useApi, useLookups } from '../../lib/useApi';
 
-/** Анализ процессов XB-ERP (нагрузка, SLA, узкие места) — подвкладка модуля 4.2.16. */
+/** Анализ процессов ZAAP Banking ERP (нагрузка, SLA, узкие места) — подвкладка модуля 4.2.16. */
 export function ProcessAnalytics() {
   const { t, loc, lang } = useSession();
   const lk = useLookups();

@@ -82,7 +82,7 @@ export function KhdTab() {
     <>
       <FilterBar>
         <span className="muted small" style={{ flex: 1, minWidth: 240 }}>
-          {p('Ставки и результаты FTP по кредитам и депозитам рассчитываются в КХД. XB-ERP принимает пакет, проверяет (формат, диапазоны, дубликаты, контрольные суммы), сверяет с контрольным расчётом, версионирует и применяет в отчётности.', 'Kreditlar va depozitlar bo‘yicha FTP stavkalari va natijalari KXO da hisoblanadi. XB-ERP paketni qabul qiladi, tekshiradi, nazorat hisobi bilan solishtiradi, versiyalaydi va hisobotda qo‘llaydi.', 'FTP rates and results for loans and deposits are calculated in the DWH. XB-ERP receives the batch, validates it, reconciles it with the control calculation, versions it and applies it in reporting.')}
+          {p('Ставки и результаты FTP по кредитам и депозитам рассчитываются в КХД. ZAAP Banking ERP принимает пакет, проверяет (формат, диапазоны, дубликаты, контрольные суммы), сверяет с контрольным расчётом, версионирует и применяет в отчётности.', 'Kreditlar va depozitlar bo‘yicha FTP stavkalari va natijalari KXO da hisoblanadi. ZAAP Banking ERP paketni qabul qiladi, tekshiradi, nazorat hisobi bilan solishtiradi, versiyalaydi va hisobotda qo‘llaydi.', 'FTP rates and results for loans and deposits are calculated in the DWH. ZAAP Banking ERP receives the batch, validates it, reconciles it with the control calculation, versions it and applies it in reporting.')}
         </span>
         {editable && (
           <>

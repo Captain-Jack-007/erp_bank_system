@@ -7,6 +7,7 @@ import { useSession, useUser } from '../lib/session';
 import { useApi } from '../lib/useApi';
 import { MODULES, NAV_GROUPS, type ModuleDef } from '../modules';
 import { LangSwitch } from './LangSwitch';
+import { ZaapLogo } from './ZaapLogo';
 import { useCan } from '../lib/access';
 import { NotificationBell } from './flow';
 import { PasswordChangeModal } from './PasswordChange';
@@ -43,7 +44,7 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
       {open && <div className="sidebar-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />}
       <aside className={`sidebar ${open ? 'open' : ''}`} onClick={() => setOpen(false)}>
         <div className="brand">
-          <div className="brand-mark">XB</div>
+          <div className="brand-mark" role="img" aria-label="ZAAP ERP"><ZaapLogo /><span>ERP</span></div>
           <div>
             <div className="brand-name">{t('appName')}</div>
             <div className="brand-sub">{t('bankName')}</div>

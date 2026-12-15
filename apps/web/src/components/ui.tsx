@@ -1,4 +1,4 @@
-// UI-кит XB-ERP. Все экраны собираются из этих компонентов — новые модули не должны
+// UI-кит ZAAP Banking ERP. Все экраны собираются из этих компонентов — новые модули не должны
 // вводить собственные кнопки, таблицы или бейджи.
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { approvalsApi, formatDate, formatDateTime, messageText, reportAppError, tk, type ApprovalEntity, type HistoryEvent, type Role, type RouteContext, type StepState, type TKey } from '@xb/shared';

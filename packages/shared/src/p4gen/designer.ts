@@ -24,7 +24,7 @@ export interface CustomField {
   name: string;
   type: CustomFieldType;
   required: boolean;
-  /** Поле XB-ERP, из которого берётся (запрос) или в которое пишется (ответ) значение, например contract.number. */
+  /** Поле ZAAP Banking ERP, из которого берётся (запрос) или в которое пишется (ответ) значение, например contract.number. */
   mapTo: string;
 }
 
@@ -151,7 +151,7 @@ function toSystem(c: CustomIntegration): IntegrationSystem {
     retry: { ...c.retry },
     disabled: !c.enabled,
     passport: {
-      source: 'XB-ERP',
+      source: 'ZAAP Banking ERP',
       target: c.name,
       owner: L(c.owner || '—'),
       protocol: PROTOCOL_LABEL[c.protocol],
@@ -378,7 +378,7 @@ export const integrationDesignerApi = {
     }
     return {
       openapi: '3.0.3',
-      info: { title: c.name, version: `${c.version}.0.0`, description: c.description || c.name, 'x-owner': c.owner, 'x-generated-by': 'XB-ERP integration designer' },
+      info: { title: c.name, version: `${c.version}.0.0`, description: c.description || c.name, 'x-owner': c.owner, 'x-generated-by': 'ZAAP Banking ERP integration designer' },
       servers: [{ url: c.endpoint }],
       paths,
       components: { securitySchemes: c.auth === 'none' ? {} : { [c.auth]: security[c.auth] } },

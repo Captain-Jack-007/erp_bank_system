@@ -84,7 +84,8 @@
 .print-sheet.landscape { width: 297mm; min-height: 210mm; }
 .print-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #00894a; padding-bottom: 8px; }
 .print-brand { display: flex; gap: 10px; align-items: center; }
-.print-mark { width: 38px; height: 38px; border-radius: 8px; background: #00894a; color: #fff; display: grid; place-items: center; font: 700 15px var(--font); }
+.print-mark { height: 38px; padding: 0 10px; border-radius: 8px; background: #00894a; color: #fff; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font: 800 15px var(--font); letter-spacing: 0.5px; }
+.print-mark span { font-weight: 600; font-size: 12px; opacity: 0.85; }
 .print-bank { font: 700 13pt var(--font); color: #0b4f2e; }
 .print-bank-sub { font: 400 8.5pt var(--font); color: #555; }
 .print-docno { text-align: right; font: 400 9pt var(--font); color: #333; }

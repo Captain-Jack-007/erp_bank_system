@@ -21,8 +21,9 @@ export default function LoginScreen() {
       <SafeAreaView edges={['top']} style={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 28 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <View style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ color: colors.brand700, fontWeight: '800', fontSize: 16 }}>XB</Text>
+            <View style={{ height: 40, paddingHorizontal: 11, borderRadius: 10, backgroundColor: '#fff', flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+              <Text style={{ color: colors.brand800, fontWeight: '800', fontSize: 16, letterSpacing: 0.5 }}>ZAAP</Text>
+              <Text style={{ color: colors.brand600, fontWeight: '600', fontSize: 13 }}>ERP</Text>
             </View>
             <View>
               <Text style={{ color: '#fff', fontWeight: '700', fontSize: 17 }}>{t('appName')}</Text>

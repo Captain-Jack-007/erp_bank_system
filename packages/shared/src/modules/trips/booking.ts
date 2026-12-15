@@ -125,7 +125,7 @@ function ops(kind: TripBookingKind): IntegrationOperation[] {
 }
 
 const passport = (target: string, endpoint: string): IntegrationSystem['passport'] => ({
-  source: 'XB-ERP',
+  source: 'ZAAP Banking ERP',
   target,
   owner: L('Департамент по работе с персоналом (координатор командировок)', 'Xodimlar bilan ishlash departamenti (safar koordinatori)', 'HR Department (travel coordinator)'),
   protocol: 'REST/JSON',

@@ -14,6 +14,6 @@ export function exportTable(format: 'csv' | 'xlsx', base: string, columns: Expor
     downloadBytes(safeFilename(base, 'csv'), 'text/csv;charset=utf-8', text);
     return;
   }
-  const bytes = buildXlsx([{ name: base.slice(0, 31), columns, rows, ...(title ? { title } : {}) }], { creator: 'XB-ERP' });
+  const bytes = buildXlsx([{ name: base.slice(0, 31), columns, rows, ...(title ? { title } : {}) }], { creator: 'ZAAP Banking ERP' });
   downloadBytes(safeFilename(base, 'xlsx'), XLSX_MIME, bytes);
 }

@@ -5,6 +5,7 @@ import { useApi } from '../lib/useApi';
 import { Button, Field, Input, Loading, Modal, Select, Tabs } from '../components/ui';
 import { Icon } from '../components/icons';
 import { LangSwitch } from '../components/LangSwitch';
+import { ZaapLogo } from '../components/ZaapLogo';
 
 type Step =
   | { kind: 'credentials' }
@@ -119,7 +120,7 @@ export function LoginPage() {
     <div className="login">
       <section className="login-hero">
         <div className="brand">
-          <div className="brand-mark">XB</div>
+          <div className="brand-mark" role="img" aria-label="ZAAP ERP"><ZaapLogo height={24} /><span>ERP</span></div>
           <div>
             <div className="brand-name">{t('appName')}</div>
             <div className="brand-sub" style={{ color: '#cfe7d8' }}>{t('bankName')}</div>
@@ -127,7 +128,12 @@ export function LoginPage() {
         </div>
         <div>
           <h1>{t('loginSubtitle')}</h1>
-          <p style={{ marginTop: 14 }}>Xalq Bank Enterprise Resource Planning</p>
+          <p style={{ marginTop: 14 }}>Bank Enterprise Resource Planning</p>
+          <div className="login-about">
+            <div className="login-about-slogan">Zero AI Automation Platform</div>
+            <strong>{t('loginAboutTitle')}</strong>
+            <p>{t('loginAbout')}</p>
+          </div>
         </div>
         <div className="login-modules">
           {modules.map((m) => (

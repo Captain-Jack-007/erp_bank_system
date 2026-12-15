@@ -39,7 +39,7 @@ export const reportCatalogSeed: ReportDefinition[] = [
   },
   {
     id: 'r7', code: 'RPT-OPS-01', area: 'operations', ownerId: 'u6', schedule: 'weekly', link: '/operations',
-    name: { ru: 'Нагрузка и узкие места XB-ERP', uz: 'XB-ERP yuklamasi va tor joylari', en: 'XB-ERP workload and bottlenecks' }, kind: 'management',
+    name: { ru: 'Нагрузка и узкие места ZAAP Banking ERP', uz: 'ZAAP Banking ERP yuklamasi va tor joylari', en: 'ZAAP Banking ERP workload and bottlenecks' }, kind: 'management',
     description: { ru: 'Документооборот по модулям, SLA и активность подразделений', uz: "Modullar bo'yicha hujjat aylanishi, SLA va bo'linmalar faolligi", en: 'Document flow by module, SLA and department activity' },
   },
   // Регламентированная отчётность (PR-REP-001…005)

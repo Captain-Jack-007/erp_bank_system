@@ -99,7 +99,7 @@ const SEVERITY: Partial<Record<AuditEntry['action'], number>> = { lockout: 8, lo
 export function toSiem(entries: AuditEntry[], format: 'cef' | 'json'): string {
   if (format === 'json') {
     return entries
-      .map((e) => JSON.stringify({ ts: e.at, product: 'XB-ERP', seq: e.seq, user_id: e.userId, user: e.userName, role: e.role ?? null, action: e.action, object: e.entity, object_id: e.entityId ?? null, changes: e.changes ?? [], details: e.details ?? null, src_ip: e.ip, device: e.device, outcome: e.result, hash: e.hash, prev_hash: e.prevHash }))
+      .map((e) => JSON.stringify({ ts: e.at, product: 'ZAAP Banking ERP', seq: e.seq, user_id: e.userId, user: e.userName, role: e.role ?? null, action: e.action, object: e.entity, object_id: e.entityId ?? null, changes: e.changes ?? [], details: e.details ?? null, src_ip: e.ip, device: e.device, outcome: e.result, hash: e.hash, prev_hash: e.prevHash }))
       .join('\n');
   }
   return entries
@@ -116,7 +116,7 @@ export function toSiem(entries: AuditEntry[], format: 'cef' | 'json'): string {
         `cs3Label=hash cs3=${e.hash}`,
         ...(e.changes?.length ? [`msg=${cefEsc(e.changes.map((c) => `${c.field}: ${c.from} -> ${c.to}`).join('; '))}`] : e.details ? [`msg=${cefEsc(e.details)}`] : []),
       ].join(' ');
-      return `CEF:0|XalqBank|XB-ERP|0.2|${e.action}|${e.action} ${e.entity}|${sev}|${ext}`;
+      return `CEF:0|XalqBank|ZAAP Banking ERP|0.2|${e.action}|${e.action} ${e.entity}|${sev}|${ext}`;
     })
     .join('\n');
 }
@@ -251,7 +251,7 @@ export const monitoringApi = {
     const components = await computeHealth();
     const log = await techLogApi.list({});
     const v = audit.verify();
-    return { generatedAt: new Date().toISOString(), version: 'XB-ERP 0.2 (demo)', components, incidents: incidents.slice(), queue: integrationHub.queueLength(), techLog: log.slice(0, 200), auditIntegrity: { ok: v.ok, checked: v.checked } };
+    return { generatedAt: new Date().toISOString(), version: 'ZAAP Banking ERP 0.2 (demo)', components, incidents: incidents.slice(), queue: integrationHub.queueLength(), techLog: log.slice(0, 200), auditIntegrity: { ok: v.ok, checked: v.checked } };
   },
 };
 
@@ -259,7 +259,7 @@ export const monitoringApi = {
 // PR-SEC-010: блокировка учётной записи → событие безопасности в SIEM (CEF) и оповещение дежурного ИБ.
 onAccountLockout((u, failed) => {
   const t = new Date().toISOString();
-  monitorLog.push({ id: eventId(), at: t, level: 'security', source: 'security', message: `lockout · ${u.login ?? u.id}`, code: 'audit:lockout', system: u.login ?? u.id, details: `CEF:0|XalqBank|XB-ERP|0.2|lockout|account locked|8|suser=${u.id} cnt=${failed}`, userName: u.fullName, siem: true });
+  monitorLog.push({ id: eventId(), at: t, level: 'security', source: 'security', message: `lockout · ${u.login ?? u.id}`, code: 'audit:lockout', system: u.login ?? u.id, details: `CEF:0|XalqBank|ZAAP Banking ERP|0.2|lockout|account locked|8|suser=${u.id} cnt=${failed}`, userName: u.fullName, siem: true });
   notify({
     role: 'support',
     title: { ru: `Блокировка учётной записи: ${u.fullName}`, uz: `Hisob yozuvi bloklandi: ${u.fullName}`, en: `Account locked: ${u.fullName}` },

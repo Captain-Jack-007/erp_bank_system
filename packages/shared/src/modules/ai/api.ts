@@ -180,8 +180,8 @@ async function answer(question: string, user: User, lang: Lang): Promise<AiAnswe
     intent: 'help',
     text: L(
       lang,
-      'Я могу ответить на вопросы по данным XB-ERP: документы на согласовании, просроченные платежи, исполнение бюджета, заявки на закупку, договоры и контрагенты (по названию или ИНН). Также откройте вкладки «Распознавание документов» и «Проверка договоров».',
-      "Men XB-ERP ma'lumotlari bo'yicha savollarga javob bera olaman: kelishuvdagi hujjatlar, muddati o'tgan to'lovlar, byudjet ijrosi, xarid arizalari, shartnomalar va kontragentlar (nomi yoki STIR bo'yicha). Shuningdek, «Hujjatlarni tanib olish» va «Shartnomalarni tekshirish» bo'limlarini oching.",
+      'Я могу ответить на вопросы по данным ZAAP Banking ERP: документы на согласовании, просроченные платежи, исполнение бюджета, заявки на закупку, договоры и контрагенты (по названию или ИНН). Также откройте вкладки «Распознавание документов» и «Проверка договоров».',
+      "Men ZAAP Banking ERP ma'lumotlari bo'yicha savollarga javob bera olaman: kelishuvdagi hujjatlar, muddati o'tgan to'lovlar, byudjet ijrosi, xarid arizalari, shartnomalar va kontragentlar (nomi yoki STIR bo'yicha). Shuningdek, «Hujjatlarni tanib olish» va «Shartnomalarni tekshirish» bo'limlarini oching.",
     ),
     links: [],
   };

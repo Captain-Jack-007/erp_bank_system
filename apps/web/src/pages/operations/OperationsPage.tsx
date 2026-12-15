@@ -1,6 +1,6 @@
 // Модуль анализа операций (ТЗ 4.2.16): себестоимость банковских продуктов (прямые time-based + косвенные из аллокации +
 // EL + стоимость ресурсов FTP), разрезы по продуктам/сегментам/каналам/филиалам, анализ трансфертной маржи,
-// ожидаемые убытки, админ-панель ставок FTP, профили расходов ЦБУ. Прежний анализ процессов — во вкладке «Процессы XB-ERP».
+// ожидаемые убытки, админ-панель ставок FTP, профили расходов ЦБУ. Прежний анализ процессов — во вкладке «Процессы ZAAP Banking ERP».
 import { Fragment, useEffect, useState } from 'react';
 import {
   formatDateTime,
@@ -101,7 +101,7 @@ export function OperationsPage() {
             { value: 'methods', label: p('Методы и нормы', 'Usullar va me’yorlar', 'Methods & standards') },
             { value: 'ftp', label: p('Ставки и надбавки FTP', 'FTP stavka va ustamalari', 'FTP rates & premiums') },
             { value: 'structure', label: p('Профили ЦБУ', 'BXM profillari', 'Office cost profiles') },
-            { value: 'processes', label: p('Процессы XB-ERP', 'XB-ERP jarayonlari', 'XB-ERP processes') },
+            { value: 'processes', label: p('Процессы ZAAP Banking ERP', 'ZAAP Banking ERP jarayonlari', 'ZAAP Banking ERP processes') },
           ]}
         />
         {tab !== 'processes' && tab !== 'ftp' && tab !== 'structure' && tab !== 'methods' && (

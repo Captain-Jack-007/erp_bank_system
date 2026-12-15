@@ -1,6 +1,6 @@
 <div align="center">
 
-# XB-ERP
+# ZAAP Banking ERP
 
 **An enterprise resource planning platform built for banks**
 
@@ -39,7 +39,7 @@ Procurement, contracts, warehouse, fixed assets, fleet, cash, documents, budgeti
 
 ## Overview
 
-XB-ERP covers a bank's internal operations: buying goods and services, managing contracts and suppliers, running warehouses, fixed assets and the vehicle fleet, handling cash and collection, documents and archives, and the financial side: budgeting, cost allocation, funds transfer pricing, taxes, IFRS consolidation and management reporting.
+ZAAP Banking ERP covers a bank's internal operations: buying goods and services, managing contracts and suppliers, running warehouses, fixed assets and the vehicle fleet, handling cash and collection, documents and archives, and the financial side: budgeting, cost allocation, funds transfer pricing, taxes, IFRS consolidation and management reporting.
 
 It is designed for a large bank: a head office, regional branches, and hundreds of banking service centres. The system supports more than 10,000 cost centres, multi-step approvals with escalation and SLAs, a four-language interface, and an audit trail on every change.
 

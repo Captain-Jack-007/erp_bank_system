@@ -40,7 +40,7 @@ const cases: [string, string][] = [
   ['kompyuterlar', 'компьютерлар'],
   ['obyekt', 'объект'],
   ['koeffitsient', 'коэффициент'],
-  ['XB-ERP tizimi', 'XB-ERP тизими'],
+  ['ZAAP Banking ERP tizimi', 'ZAAP Banking ERP тизими'],
   ['MHXS 9 bo‘yicha', 'МҲХС 9 бўйича'],
   ['FTP egri chizig‘i', 'FTP эгри чизиғи'],
   ['CSV fayl', 'CSV файл'],

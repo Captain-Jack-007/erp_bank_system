@@ -1,4 +1,4 @@
-# XB-ERP — правила для Claude Code
+# ZAAP Banking ERP — правила для Claude Code
 
 Корпоративная ERP-система для АКБ «Народный банк» (Xalq banki). Сейчас — **только frontend** (web + mobile) на mock-данных. Бэкенд (по ТЗ п. 4.3.1 — Java 17+/Spring Boot 3 или .NET 8+, PostgreSQL) появится позже и заменит mock, не трогая экраны.
 

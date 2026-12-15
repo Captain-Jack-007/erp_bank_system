@@ -2,6 +2,7 @@
 // Шаблоны: 'card' — карточка документа, 'act' — акт, 'registry' — реестр (таблица, альбомная ориентация).
 //   <PrintButton doc={printDoc} template="act" />          — кнопка + предпросмотр + window.print()
 //   <PrintView doc={printDoc} template="card" />           — встроенный предпросмотр листа
+import { ZaapLogo } from './ZaapLogo';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { checkSignature, dlpCheck, dlpDenied, formatDate, formatDateTime, serviceAudit, signatureService, tk, verifyPath, type PrintDocument, type SignatureRecord } from '@xb/shared';
@@ -108,7 +109,7 @@ export function PrintSheet({ doc, template }: { doc: PrintDocument; template: Pr
     <article className={`print-sheet ${landscape ? 'landscape' : ''}`} data-template={template} data-testid="print-sheet">
       <header className="print-head">
         <div className="print-brand">
-          <div className="print-mark">XB</div>
+          <div className="print-mark" role="img" aria-label="ZAAP ERP"><ZaapLogo height={17} /><span>ERP</span></div>
           <div>
             <div className="print-bank">{t('svc_printBankFull')}</div>
             <div className="print-bank-sub">{t('svc_printBankLine')}</div>
