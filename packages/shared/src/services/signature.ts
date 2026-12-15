@@ -101,7 +101,7 @@ function serialFor(userId: string, salt: string): string {
 
 const revoked = new Set<string>();
 const signatures: SignatureRecord[] = [];
-const ORG = 'АКБ «Народный банк» (демо)';
+const ORG = 'АКБ «Демо Банк» (демо)';
 const ISSUER = 'UZ E-IMZO CA (демо)';
 
 /** Демо-сертификаты: действующий ключ организации + истёкший прошлогодний (для проверки отказа). */

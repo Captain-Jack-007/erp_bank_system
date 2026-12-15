@@ -148,7 +148,7 @@ export function taxGnkXml(r: TaxReturn): { fileName: string; xml: string } {
 <Declaration xmlns="urn:soliq.uz:declaration:demo" form="${form}" version="2.1">
   <Header>
     <TIN>${TAX_BANK_TIN}</TIN>
-    <Taxpayer>АКБ «Народный банк» (демо)</Taxpayer>
+    <Taxpayer>АКБ «Демо Банк» (демо)</Taxpayer>
     <Period>${r.period}</Period>
     <Number>${r.number}</Number>
     <Created>${now()}</Created>

@@ -43,7 +43,7 @@ export const p4genI18n = defineDict({
     p4g_login_local: 'Учётная запись банка',
     p4g_login_ad: 'Доменная учётная запись (AD)',
     p4g_login_adUser: 'Доменный логин',
-    p4g_login_adHint: 'XALQ\\логин или логин@xalq.local — пароль проверяет Active Directory',
+    p4g_login_adHint: 'DEMOBANK\\логин или логин@demobank.local — пароль проверяет Active Directory',
     p4g_login_adDown: 'Каталог Active Directory недоступен. Повторите позже или войдите учётной записью банка.',
 
     // AD
@@ -314,7 +314,7 @@ export const p4genI18n = defineDict({
     p4g_login_local: 'Bank hisob yozuvi',
     p4g_login_ad: 'Domen hisob yozuvi (AD)',
     p4g_login_adUser: 'Domen logini',
-    p4g_login_adHint: 'XALQ\\login yoki login@xalq.local — parolni Active Directory tekshiradi',
+    p4g_login_adHint: 'DEMOBANK\\login yoki login@demobank.local — parolni Active Directory tekshiradi',
     p4g_login_adDown: 'Active Directory katalogi mavjud emas. Keyinroq urinib ko‘ring yoki bank hisob yozuvi bilan kiring.',
 
     p4g_ad_tab: 'Active Directory',
@@ -580,7 +580,7 @@ export const p4genI18n = defineDict({
     p4g_login_local: 'Bank account',
     p4g_login_ad: 'Domain account (AD)',
     p4g_login_adUser: 'Domain login',
-    p4g_login_adHint: 'XALQ\\login or login@xalq.local — Active Directory checks the password',
+    p4g_login_adHint: 'DEMOBANK\\login or login@demobank.local — Active Directory checks the password',
     p4g_login_adDown: 'The Active Directory directory is unavailable. Try again later or sign in with your bank account.',
 
     p4g_ad_tab: 'Active Directory',

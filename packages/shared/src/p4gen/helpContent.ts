@@ -45,7 +45,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
       ),
       task(T('Вход доменной учётной записью (AD)', 'Domen hisob yozuvi (AD) bilan kirish', 'Sign in with a domain account (AD)'),
         T('Выберите вкладку «Доменная учётная запись (AD)».', '«Domen hisob yozuvi (AD)» yorlig‘ini tanlang.', 'Choose the “Domain account (AD)” tab.'),
-        T('Введите логин в виде XALQ\\логин, логин@xalq.local или просто логин и доменный пароль.', 'Loginni XALQ\\login, login@xalq.local yoki shunchaki login ko‘rinishida va domen parolini kiriting.', 'Enter the login as XALQ\\login, login@xalq.local or just the login, and the domain password.'),
+        T('Введите логин в виде DEMOBANK\\логин, логин@demobank.local или просто логин и доменный пароль.', 'Loginni DEMOBANK\\login, login@demobank.local yoki shunchaki login ko‘rinishida va domen parolini kiriting.', 'Enter the login as DEMOBANK\\login, login@demobank.local or just the login, and the domain password.'),
         T('Пароль проверяет каталог Active Directory; затем введите одноразовый код, как при обычном входе.', 'Parolni Active Directory katalogi tekshiradi; so‘ng odatdagidek bir martalik kodni kiriting.', 'Active Directory checks the password; then enter the one-time code as usual.'),
         T('Если учётная запись отключена в AD, вход будет отклонён — обратитесь в Service Desk.', 'Agar hisob yozuvi AD da o‘chirilgan bo‘lsa, kirish rad etiladi — Service Desk ga murojaat qiling.', 'If the account is disabled in AD, sign-in is refused — contact the Service Desk.'),
       ),

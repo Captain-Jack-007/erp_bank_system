@@ -9,7 +9,7 @@ export const IFRS_PERIOD = '2026-09-30';
 export const IFRS_USD_RATE = 12_650;
 
 export const ifrsEntitiesSeed: IfrsEntity[] = [
-  { id: 'e0', name: 'АКБ «Народный банк»', shortName: 'XB', type: 'parent', ownership: 100, method: 'parent', currency: 'UZS', activity: { ru: 'Банковская деятельность', uz: 'Bank faoliyati' }, investmentCost: 0 },
+  { id: 'e0', name: 'АКБ «Демо Банк»', shortName: 'XB', type: 'parent', ownership: 100, method: 'parent', currency: 'UZS', activity: { ru: 'Банковская деятельность', uz: 'Bank faoliyati' }, investmentCost: 0 },
   { id: 'e1', name: 'OOO «XB Lizing»', shortName: 'Lizing', type: 'subsidiary', ownership: 100, method: 'full', currency: 'UZS', activity: { ru: 'Лизинг', uz: 'Lizing' }, investmentCost: b(400) },
   { id: 'e2', name: "AJ «XB Sug'urta»", shortName: "Sug'urta", type: 'subsidiary', ownership: 75, method: 'full', currency: 'UZS', activity: { ru: 'Страхование', uz: "Sug'urta" }, investmentCost: b(200) },
   { id: 'e3', name: 'XB Capital Management Ltd', shortName: 'Capital', type: 'subsidiary', ownership: 100, method: 'full', currency: 'USD', activity: { ru: 'Управление активами', uz: 'Aktivlarni boshqarish' }, investmentCost: b(80) },

@@ -75,7 +75,7 @@ export function TaxReturnPage({ id }: { id: string }) {
     number: r.number,
     date: (r.calc?.calculatedAt ?? r.history[0]?.at ?? '').slice(0, 10),
     fields: [
-      { label: p('Налогоплательщик', "Soliq to'lovchi", 'Taxpayer'), value: 'АКБ «Народный банк» (демо), ИНН 200000001' },
+      { label: p('Налогоплательщик', "Soliq to'lovchi", 'Taxpayer'), value: 'АКБ «Демо Банк» (демо), ИНН 200000001' },
       { label: t('taxes_period'), value: r.period },
       { label: t('taxes_due'), value: formatDate(r.dueDate) },
       { label: t('status'), value: t(tk('taxes_status_', r.status)) },

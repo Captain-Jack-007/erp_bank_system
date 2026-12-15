@@ -15,8 +15,8 @@ import type { ID, Localized, Role, User } from '../types';
 
 const L = (ru: string, uz: string, en: string): Localized => ({ ru, uz, en });
 
-export const AD_DOMAIN = 'XALQ';
-export const AD_BASE_DN = 'OU=ZAAP-ERP,DC=xalq,DC=local';
+export const AD_DOMAIN = 'DEMOBANK';
+export const AD_BASE_DN = 'OU=ZAAP-ERP,DC=demobank,DC=local';
 
 export interface AdAccount {
   /** sAMAccountName (совпадает с логином ZAAP Banking ERP). */
@@ -132,7 +132,7 @@ function findAccount(raw: string): AdAccount | undefined {
   return dir().find((a) => a.sam.toLowerCase() === sam);
 }
 
-/** Нормализация доменного логина: XALQ\login, login@xalq.local или login → sAMAccountName. */
+/** Нормализация доменного логина: DEMOBANK\login, login@demobank.local или login → sAMAccountName. */
 export function adSamOf(raw: string): string {
   const s = raw.trim();
   return s.includes('\\') ? s.split('\\').pop()! : s.includes('@') ? s.split('@')[0]! : s;
@@ -141,13 +141,13 @@ export function adSamOf(raw: string): string {
 // Регистрация системы в интеграционной шине (появляется в мониторе интеграций).
 if (!INTEGRATION_SYSTEMS.some((s) => s.id === 'ad')) {
   INTEGRATION_SYSTEMS.push({
-    id: 'ad', tz: 'PR-GEN-018', kind: 'internal', hosts: 'dc01.xalq.local, dc02.xalq.local (LDAPS 636)',
+    id: 'ad', tz: 'PR-GEN-018', kind: 'internal', hosts: 'dc01.demobank.local, dc02.demobank.local (LDAPS 636)',
     name: L('Active Directory (LDAP)', 'Active Directory (LDAP)', 'Active Directory (LDAP)'),
     purpose: L('Корпоративный каталог: доменный вход, учётные записи и группы для синхронизации пользователей и ролей', 'Korporativ katalog: domen orqali kirish, foydalanuvchi va rollarni sinxronlash uchun hisob yozuvlari va guruhlar', 'Corporate directory: domain sign-in, accounts and groups for user and role sync'),
     modules: ['users', 'core'], latency: [80, 260],
     passport: {
       source: 'ZAAP Banking ERP', target: 'Active Directory', owner: L('Департамент ИТ (служба каталога)', 'AT departamenti (katalog xizmati)', 'IT Department (directory service)'),
-      protocol: 'REST/JSON', format: 'LDAP v3 (LDAPS), UTF-8', endpoint: 'ldaps://dc01.xalq.local:636', auth: 'Сервисная учётная запись svc-xberp-ldap (bind), TLS 1.2+',
+      protocol: 'REST/JSON', format: 'LDAP v3 (LDAPS), UTF-8', endpoint: 'ldaps://dc01.demobank.local:636', auth: 'Сервисная учётная запись svc-xberp-ldap (bind), TLS 1.2+',
       schedule: L('Вход — онлайн; синхронизация — по запуску администратора', 'Kirish — onlayn; sinxronlash — administrator ishga tushirganda', 'Sign-in online; sync on administrator run'),
       volume: L('до 3 000 входов/сутки', 'kuniga 3 000 tagacha kirish', 'up to 3,000 sign-ins/day'), sla: '99.9%, ≤ 1 s', idempotency: '—',
       errorCodes: 'invalidCredentials (49), accountDisabled (533), noSuchObject (32), timeout', controlTotals: L('Количество учётных записей OU', 'OU hisob yozuvlari soni', 'Number of OU accounts'),
@@ -155,7 +155,7 @@ if (!INTEGRATION_SYSTEMS.some((s) => s.id === 'ad')) {
     operations: [
       {
         id: 'ldap.bind', direction: 'out', schemaVersion: '3', name: L('Проверка пароля (bind)', 'Parolni tekshirish (bind)', 'Password check (bind)'),
-        sample: () => ({ upn: 'b.azizov@xalq.local', nonce: 'demo' }),
+        sample: () => ({ upn: 'b.azizov@demobank.local', nonce: 'demo' }),
         validate: (p) => (typeof p.upn === 'string' && p.upn ? null : { code: 'validation', message: 'upn required' }),
         respond: (p) => {
           const a = findAccount(String(p.upn));
@@ -254,7 +254,7 @@ export const adApi = {
       async () => {
         const nonce = `n${++nonceSeq}-${Date.now()}`;
         credentials.set(nonce, password);
-        const rec = await integrationHub.call('ad', 'ldap.bind', { upn: `${sam}@xalq.local`, nonce }, { mode: 'sync' });
+        const rec = await integrationHub.call('ad', 'ldap.bind', { upn: `${sam}@demobank.local`, nonce }, { mode: 'sync' });
         const r = String(rec.response?.result ?? '');
         return r === 'success' ? 'ok' : r === 'accountDisabled' ? 'disabled' : 'invalid';
       },

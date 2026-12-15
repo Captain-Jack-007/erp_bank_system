@@ -116,7 +116,7 @@ export function toSiem(entries: AuditEntry[], format: 'cef' | 'json'): string {
         `cs3Label=hash cs3=${e.hash}`,
         ...(e.changes?.length ? [`msg=${cefEsc(e.changes.map((c) => `${c.field}: ${c.from} -> ${c.to}`).join('; '))}`] : e.details ? [`msg=${cefEsc(e.details)}`] : []),
       ].join(' ');
-      return `CEF:0|XalqBank|ZAAP Banking ERP|0.2|${e.action}|${e.action} ${e.entity}|${sev}|${ext}`;
+      return `CEF:0|DemoBank|ZAAP Banking ERP|0.2|${e.action}|${e.action} ${e.entity}|${sev}|${ext}`;
     })
     .join('\n');
 }
@@ -259,7 +259,7 @@ export const monitoringApi = {
 // PR-SEC-010: блокировка учётной записи → событие безопасности в SIEM (CEF) и оповещение дежурного ИБ.
 onAccountLockout((u, failed) => {
   const t = new Date().toISOString();
-  monitorLog.push({ id: eventId(), at: t, level: 'security', source: 'security', message: `lockout · ${u.login ?? u.id}`, code: 'audit:lockout', system: u.login ?? u.id, details: `CEF:0|XalqBank|ZAAP Banking ERP|0.2|lockout|account locked|8|suser=${u.id} cnt=${failed}`, userName: u.fullName, siem: true });
+  monitorLog.push({ id: eventId(), at: t, level: 'security', source: 'security', message: `lockout · ${u.login ?? u.id}`, code: 'audit:lockout', system: u.login ?? u.id, details: `CEF:0|DemoBank|ZAAP Banking ERP|0.2|lockout|account locked|8|suser=${u.id} cnt=${failed}`, userName: u.fullName, siem: true });
   notify({
     role: 'support',
     title: { ru: `Блокировка учётной записи: ${u.fullName}`, uz: `Hisob yozuvi bloklandi: ${u.fullName}`, en: `Account locked: ${u.fullName}` },

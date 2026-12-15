@@ -100,19 +100,19 @@ function rowsFromValues(entityId: ID, values: IfrsLineValues, k = 1): IfrsPackag
 
 const ARAP: Record<ID, IfrsArApRow[]> = {
   e1: [
-    { counterparty: 'АКБ «Народный банк»', tin: IFRS_ENTITY_TIN.e0!, kind: 'payable', amount: 600 * B, overdueDays: 0 },
+    { counterparty: 'АКБ «Демо Банк»', tin: IFRS_ENTITY_TIN.e0!, kind: 'payable', amount: 600 * B, overdueDays: 0 },
     { counterparty: "AJ «XB Sug'urta»", tin: IFRS_ENTITY_TIN.e2!, kind: 'payable', amount: 6 * B, overdueDays: 0 },
     { counterparty: 'ООО «Демо Транс»', tin: '305111222', kind: 'receivable', amount: 31 * B, overdueDays: 45 },
     { counterparty: 'ООО «Демо Агро»', tin: '305222333', kind: 'receivable', amount: 17 * B, overdueDays: 10 },
   ],
   e2: [
-    { counterparty: 'АКБ «Народный банк» (депозит)', tin: IFRS_ENTITY_TIN.e0!, kind: 'receivable', amount: 150 * B, overdueDays: 0 },
+    { counterparty: 'АКБ «Демо Банк» (депозит)', tin: IFRS_ENTITY_TIN.e0!, kind: 'receivable', amount: 150 * B, overdueDays: 0 },
     { counterparty: 'OOO «XB Lizing»', tin: IFRS_ENTITY_TIN.e1!, kind: 'receivable', amount: 6 * B, overdueDays: 0 },
     { counterparty: 'Страхователи (физлица)', tin: '000000000', kind: 'receivable', amount: 12 * B, overdueDays: 35 },
   ],
   e3: [{ counterparty: 'Demo Fund LP', tin: '000000000', kind: 'payable', amount: 210_000, overdueDays: 0 }],
   e4: [
-    { counterparty: 'АКБ «Народный банк»', tin: IFRS_ENTITY_TIN.e0!, kind: 'payable', amount: 200 * B, overdueDays: 0 },
+    { counterparty: 'АКБ «Демо Банк»', tin: IFRS_ENTITY_TIN.e0!, kind: 'payable', amount: 200 * B, overdueDays: 0 },
     { counterparty: 'Заёмщики-физлица (просрочка)', tin: '000000000', kind: 'receivable', amount: 9 * B, overdueDays: 75 },
   ],
   e5: [],
@@ -162,18 +162,18 @@ const groupClassSeed: IfrsGroupClassItem[] = [
 ];
 const N = (id: string, entityId: ID, kind: IfrsNsiKind, localCode: string, localName: string, tin?: string, groupCode?: string): IfrsNsiItem => ({ id, entityId, kind, localCode, localName, ...(tin ? { tin } : {}), ...(groupCode ? { groupCode, matchedBy: 'manual' as const } : {}) });
 const nsiSeed: IfrsNsiItem[] = [
-  N('n1', 'e1', 'counterparty', 'K-0001', 'Народный банк АКБ', IFRS_ENTITY_TIN.e0, 'GC-XB'),
+  N('n1', 'e1', 'counterparty', 'K-0001', 'Демо Банк АКБ', IFRS_ENTITY_TIN.e0, 'GC-XB'),
   N('n2', 'e1', 'counterparty', 'K-0002', "XB Sug'urta AJ", IFRS_ENTITY_TIN.e2),
   N('n3', 'e1', 'counterparty', 'K-0103', 'Демо Транс ООО', '305111222'),
   N('n4', 'e1', 'expense', '9420-01', 'Оплата труда АУП'),
   N('n5', 'e1', 'expense', '9420-04', 'Аренда офиса'),
   N('n6', 'e1', 'expense', '9420-07', 'Лицензии на программы 1С'),
-  N('n7', 'e2', 'counterparty', 'SAP-BP-100', 'XALQ BANKI', IFRS_ENTITY_TIN.e0),
+  N('n7', 'e2', 'counterparty', 'SAP-BP-100', 'DEMO BANK', IFRS_ENTITY_TIN.e0),
   N('n8', 'e2', 'expense', 'SAP-CE-6100', 'Рекламные кампании'),
   N('n9', 'e2', 'asset', 'SAP-AC-2100', 'Серверное оборудование'),
   N('n10', 'e3', 'expense', 'ORA-5110', 'Salary and bonuses'),
   N('n11', 'e3', 'asset', 'ORA-1510', 'Office premises'),
-  N('n12', 'e4', 'counterparty', 'MFO-01', 'Народный банк (кредитная линия)', IFRS_ENTITY_TIN.e0),
+  N('n12', 'e4', 'counterparty', 'MFO-01', 'Демо Банк (кредитная линия)', IFRS_ENTITY_TIN.e0),
   N('n13', 'e4', 'asset', 'MFO-OS-3', 'Служебный автомобиль'),
 ];
 

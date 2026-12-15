@@ -181,7 +181,7 @@ export function LoginPage() {
                 ]}
               />
               <Field label={mode === 'ad' ? t('p4g_login_adUser') : t('auth_username')} required hint={mode === 'ad' ? t('p4g_login_adHint') : undefined}>
-                <Input name="username" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" placeholder={mode === 'ad' ? 'XALQ\\b.azizov' : 'b.azizov'} ariaLabel={mode === 'ad' ? t('p4g_login_adUser') : t('auth_username')} />
+                <Input name="username" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" placeholder={mode === 'ad' ? 'DEMOBANK\\b.azizov' : 'b.azizov'} ariaLabel={mode === 'ad' ? t('p4g_login_adUser') : t('auth_username')} />
               </Field>
               <Field label={t('auth_password')} required>
                 <div className="pwd-wrap">

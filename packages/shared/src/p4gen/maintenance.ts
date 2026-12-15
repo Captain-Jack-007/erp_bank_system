@@ -360,13 +360,13 @@ const SD_GROUP: Record<SdCategory, string> = { access: 'IAM / доступы', e
 
 if (!INTEGRATION_SYSTEMS.some((s) => s.id === 'servicedesk')) {
   INTEGRATION_SYSTEMS.push({
-    id: 'servicedesk', tz: 'PR-GEN-060', kind: 'internal', hosts: 'servicedesk.xalq.local',
+    id: 'servicedesk', tz: 'PR-GEN-060', kind: 'internal', hosts: 'servicedesk.demobank.local',
     name: L('Service Desk банка', 'Bank Service Desk', 'Bank Service Desk'),
     purpose: L('Регистрация инцидентов и запросов пользователей, синхронизация статусов', 'Foydalanuvchi insidentlari va so‘rovlarini ro‘yxatga olish, holatlarni sinxronlash', 'Registering user incidents and requests, status sync'),
     modules: ['service-desk', 'monitoring', 'maintenance'], latency: [150, 450],
     passport: {
       source: 'ZAAP Banking ERP', target: 'Service Desk', owner: L('Департамент ИТ (Service Desk)', 'AT departamenti (Service Desk)', 'IT Department (Service Desk)'), protocol: 'REST/JSON',
-      format: 'JSON (REST v2), UTF-8', endpoint: 'https://servicedesk.xalq.local/api/v2', auth: 'OAuth 2.0 client credentials (svc-xberp-sd)',
+      format: 'JSON (REST v2), UTF-8', endpoint: 'https://servicedesk.demobank.local/api/v2', auth: 'OAuth 2.0 client credentials (svc-xberp-sd)',
       schedule: L('Онлайн; синхронизация статусов — каждые 30 с и по запросу', 'Onlayn; holatlarni sinxronlash — har 30 s va so‘rov bo‘yicha', 'Online; status sync every 30 s and on demand'),
       volume: L('до 500 заявок/сутки', 'kuniga 500 tagacha ariza', 'up to 500 tickets/day'), sla: '99.5%, ≤ 2 s', idempotency: 'Idempotency-Key (UUID)',
       errorCodes: 'timeout, http_500, http_503, validation', controlTotals: L('Количество заявок за сутки', 'Kunlik arizalar soni', 'Daily ticket count'),
